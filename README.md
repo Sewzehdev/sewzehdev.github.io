@@ -1,6 +1,6 @@
-# Aline Rocha · dados, automação e open source
+# Sewzeh · Aline Rocha · dados, automação e open source
 
-Entusiasta de dados e automação, sempre querendo aprender. Este é o meu portfólio: contribuições em projetos open source, os meus projetos abertos a colaboração e as ferramentas que uso.
+Sewzeh é a marca da Aline Rocha. Entusiasta de dados e automação, sempre querendo aprender. Este é o meu portfólio: contribuições em projetos open source, os meus projetos abertos a colaboração e as ferramentas que uso.
 
 **No ar:** https://sewzehcompanysp-afk.github.io
 
