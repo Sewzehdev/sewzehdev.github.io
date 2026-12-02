@@ -1,5 +1,5 @@
 {
   "_como_usar": "Escolha até 4 de cada. pullRequests: \"dono/repositorio#numero\". projetos: \"dono/repositorio\". O site busca título, status, descrição e estrelas no GitHub sozinho.",
   "pullRequests": [],
-  "projetos": []
+  "projetos": ["Sewzehdev/shiftpulse"]
 }
