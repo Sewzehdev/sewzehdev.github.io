@@ -1,26 +1,28 @@
-# Sewzeh Company.dev
+# Aline Rocha · dados, automação e open source
 
-Site da Sewzeh Company: automações e SaaS que tiram o trabalho repetido de pequenas e médias empresas.
+Entusiasta de dados e automação, sempre querendo aprender. Este é o meu portfólio: contribuições em projetos open source, os meus projetos abertos a colaboração e as ferramentas que uso.
 
 **No ar:** https://sewzehcompanysp-afk.github.io
 
-## O que tem aqui
-- **Hero interativo** em Canvas 2D: retrato com rastro de cacos que revela uma segunda camada ao passar o mouse, curvas de nível animadas no fundo e faixa sticky.
-- **Animações** com GSAP (ScrollTrigger, SplitText, CustomEase) e rolagem suave com Lenis.
-- **Diagnóstico** em 4 passos que monta a mensagem pronta para o WhatsApp e guarda a fila de atendimento (Supabase, com modo demonstração local).
-- **Seção Open Source** que se atualiza sozinha: os itens escolhidos ficam em [`public/portfolio.json`](public/portfolio.json) e o status de cada pull request, a descrição e as estrelas vêm da API do GitHub.
-- Publicação automática no GitHub Pages a cada push (`.github/workflows/deploy.yml`).
+## Como o portfólio se atualiza
+Os itens em destaque ficam em [`public/portfolio.json`](public/portfolio.json) (até 4 pull requests e 4 projetos). O site busca na API do GitHub o título, a situação de cada pull request (em revisão, aceito), a descrição e as estrelas dos projetos. Cada push na `main` publica de novo pelo GitHub Actions.
+
+```json
+{
+  "pullRequests": ["dono/repositorio#123"],
+  "projetos": ["sewzehcompanysp-afk/meu-projeto"]
+}
+```
+
+## Feito com
+Vite · JavaScript sem framework · Canvas 2D · GSAP · Lenis · Fontsource. Ícones das ferramentas: [Simple Icons](https://simpleicons.org) (CC0).
 
 ## Rodar localmente
 ```bash
 npm install
-cp .env.local.example .env.local   # preencha o WhatsApp (e o Supabase, se usar)
-npm run dev                        # http://localhost:5300
-npm run build                      # gera dist/
+npm run dev      # http://localhost:5310
+npm run build    # gera dist/
 ```
 
-## Stack
-Vite · JavaScript sem framework · GSAP · Lenis · Supabase · Fontsource
-
 ---
-Aline Rocha · Fundadora & dev · [sewzeh.companysp@gmail.com](mailto:sewzeh.companysp@gmail.com)
+Aline Rocha · [sewzeh.companysp@gmail.com](mailto:sewzeh.companysp@gmail.com) · [GitHub](https://github.com/sewzehcompanysp-afk)

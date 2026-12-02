@@ -1,4 +1,4 @@
-// Site da Sewzeh: Canvas 2D + GSAP + Lenis.
+// Portfólio da Aline Rocha: Canvas 2D + GSAP + Lenis.
 // Peças: (1) rastro de "cacos" no mouse que mostra uma 2ª camada do retrato e clareia o fundo;
 // (2) curvas de nível no fundo; (3) faixa sticky: tema claro→escuro, foto vira card, marquee de 2 linhas
 // em sentidos opostos, assinatura desenhada; (4) cortina de entrada/transição; easing 0.65,0.05,0,1.
@@ -7,14 +7,12 @@ import '@fontsource-variable/caveat/wght.css';
 import '@fontsource-variable/manrope/wght.css';
 import '@fontsource-variable/mona-sans/standard.css';
 import '@fontsource/instrument-serif/400.css';
-import '../styles/tokens.css';
-import './hero-lab.css';
+import './portfolio.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CustomEase } from 'gsap/CustomEase';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
-import { salvarDiagnostico, prioridadeDe } from './fila-dados.js';
 import { openSource } from './opensource.js';
 
 openSource();
@@ -59,9 +57,8 @@ let W = 0, H = 0;
 let progresso = 0; // rolagem da hero, 0 a 1 (declarado aqui porque enquadra() já usa na montagem)
 
 const img = new Image();
-// data-retrato e data-retrato-dx no <body> trocam e deslocam a imagem (prévia da oferta); sem eles, tudo como antes
-img.src = document.body.dataset.retrato || '/img/sewzeh-retrato.webp';
-const RETRATO_DX = Number(document.body.dataset.retratoDx) || 0;
+img.src = '/img/retrato.webp';
+const RETRATO_DX = 0;
 let revelaX = 0;
 
 function enquadra() {
@@ -386,7 +383,7 @@ function conteudo() {
     },
   });
 
-  // objetivo: o texto acende palavra por palavra
+  // sobre: o texto acende palavra por palavra
   const manifesto = SplitText.create('.hl-manifesto', { type: 'words', wordsClass: 'hl-palavra' });
   gsap.to(manifesto.words, {
     opacity: 1, stagger: 0.1, ease: 'none',
@@ -403,54 +400,9 @@ function conteudo() {
   gsap.utils.toArray('.hl-rotulo, .hl-sub, .hl-fecho .hl-btn, .hl-fecho__pe').forEach((el) => {
     gsap.from(el, { y: 24, opacity: 0, duration: 0.9, ease: 'sewzeh', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
   });
-
-  // números contam do zero
-  gsap.utils.toArray('.hl-numeros strong').forEach((el) => {
-    const fim = parseInt(el.textContent, 10), resto = el.textContent.replace(/^\d+/, '');
-    const n = { v: 0 };
-    gsap.to(n, { v: fim, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true },
-      onUpdate: () => { el.textContent = Math.round(n.v) + resto; } });
-  });
-
-  gsap.from('.hl-passos li', { y: 40, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'sewzeh',
-    scrollTrigger: { trigger: '.hl-passos', start: 'top 85%', once: true } });
-
-  gsap.from('.hl-proj', { y: 60, opacity: 0, duration: 1, stagger: 0.1, ease: 'sewzeh',
-    scrollTrigger: { trigger: '.hl-lista', start: 'top 85%', once: true } });
-  gsap.from('.hl-servicos li', { y: 20, opacity: 0, duration: 0.7, stagger: 0.04, ease: 'sewzeh',
-    scrollTrigger: { trigger: '.hl-servicos', start: 'top 92%', once: true } });
-
-  // projetos: a tela do projeto segue o mouse e troca deslizando
-  const flutua = $('.hl-flutua'), trilho = $('.hl-flutua__trilho');
-  const links = gsap.utils.toArray('.hl-proj a');
-  links.forEach((a) => { const im = new Image(); im.src = a.dataset.img; im.alt = ''; trilho.appendChild(im); });
-  const segueX = gsap.quickTo(flutua, 'x', { duration: 0.6, ease: 'power3' });
-  const segueY = gsap.quickTo(flutua, 'y', { duration: 0.6, ease: 'power3' });
-  const lista = $('.hl-lista');
-  lista.addEventListener('pointermove', (e) => {
-    segueX(e.clientX - flutua.offsetWidth / 2 + 120);
-    segueY(e.clientY - flutua.offsetHeight / 2);
-  });
-  links.forEach((a, i) => a.addEventListener('pointerenter', () => {
-    gsap.to(trilho, { yPercent: (-100 / links.length) * i, duration: 0.75, ease: 'sewzeh' });
-  }));
-  lista.addEventListener('pointerenter', (e) => {
-    gsap.set(flutua, { x: e.clientX - flutua.offsetWidth / 2 + 120, y: e.clientY - flutua.offsetHeight / 2 });
-    gsap.to(flutua, { clipPath: 'inset(0% 0% 0% 0% round 12px)', duration: 0.75, ease: 'sewzeh' });
-  });
-  let aberta = false;
-  const fecha = () => {
-    if (!aberta) return;
-    aberta = false;
-    gsap.to(flutua, { clipPath: 'inset(50% 50% 50% 50% round 12px)', duration: 0.5, ease: 'sewzeh', overwrite: true });
-  };
-  lista.addEventListener('pointerenter', () => { aberta = true; });
-  lista.addEventListener('pointerleave', fecha);
-  // rolar com o mouse parado tira a lista de baixo dele sem disparar pointerleave
-  window.addEventListener('scroll', () => { if (aberta && !lista.matches(':hover')) fecha(); }, { passive: true });
 }
 
-// ---------- menu do contato (WhatsApp ou e-mail) ----------
+// ---------- menu do contato (e-mail, GitHub, LinkedIn) ----------
 {
   const botao = $('.hl-contato .hl-btn--linha');
   const menu = $('#hl-contato-menu');
@@ -475,134 +427,6 @@ function conteudo() {
   document.addEventListener('click', (e) => { if (!e.target.closest('.hl-contato')) fecha(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecha(true); });
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) fecha(); });
-}
-
-// ---------- diagnóstico: questionário curto → mensagem pronta no WhatsApp ----------
-{
-  const WHATS = import.meta.env.VITE_WHATSAPP; // vem do .env.local / segredo do GitHub, fora do código
-  const TOTAL = 4;
-  const dialogo = $('.hl-diag');
-  const form = $('.hl-diag__form');
-  const etapas = gsap.utils.toArray('.hl-diag__etapa');
-  const btnSegue = $('.hl-diag__segue');
-  const btnVolta = $('.hl-diag__volta');
-  const rotuloPasso = $('.hl-diag__passo b');
-  const barra = $('.hl-diag__barra i');
-  const campoOutro = $('.hl-diag__outro');
-  let atual = 1;
-
-  const etapa = (n) => etapas[n - 1];
-  const valor = (nome) => form.elements[nome]?.value?.trim() ?? '';
-  const marcados = (nome) => [...form.querySelectorAll(`[name="${nome}"]:checked`)].map((i) => i.value);
-
-  function valida(n) {
-    let ok = true;
-    if (n === 1) {
-      for (const nome of ['nome', 'empresa']) {
-        const vazio = !valor(nome);
-        form.elements[nome].setAttribute('aria-invalid', String(vazio));
-        if (vazio) ok = false;
-      }
-    }
-    if (n === 2) ok = marcados('negocio').length > 0 && marcados('tamanho').length > 0;
-    if (n === 3) ok = marcados('dor').length > 0;
-    if (n === 4) ok = marcados('prazo').length > 0;
-    etapa(n).querySelector('.hl-diag__erro').hidden = ok;
-    return ok;
-  }
-
-  function mostra(n, sentido = 1) {
-    const sai = etapa(atual), entra = etapa(n);
-    atual = n;
-    rotuloPasso.textContent = n;
-    btnVolta.hidden = n === 1;
-    btnSegue.textContent = n === TOTAL ? 'Abrir no WhatsApp' : 'Continuar';
-    gsap.to(barra, { scaleX: n / TOTAL, duration: 0.6, ease: 'sewzeh' });
-    const foca = () => entra.querySelector('input:not([type=radio]):not([type=checkbox]), textarea, input')?.focus({ preventScroll: true });
-    if (sai === entra || reduz) { sai.hidden = true; entra.hidden = false; foca(); return; }
-    gsap.to(sai, { x: -40 * sentido, opacity: 0, duration: 0.3, ease: 'power2.in', onComplete: () => {
-      sai.hidden = true;
-      entra.hidden = false;
-      gsap.fromTo(entra, { x: 40 * sentido, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: 'sewzeh' });
-      gsap.fromTo(entra.querySelectorAll('.hl-chips label, .hl-campo'), { y: 14, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, stagger: 0.03, ease: 'sewzeh' });
-      foca();
-    } });
-  }
-
-  function respostas() {
-    const outro = marcados('negocio')[0] === 'Outro' && valor('negocio_outro');
-    return {
-      nome: valor('nome'), empresa: valor('empresa'), whatsapp: valor('whatsapp'),
-      negocio: outro || marcados('negocio')[0], tamanho: marcados('tamanho')[0],
-      dores: marcados('dor'), detalhe: valor('detalhe'), prazo: marcados('prazo')[0],
-    };
-  }
-
-  function mensagem(r) {
-    const linhas = [
-      'Olá! Vim pelo site da Sewzeh e quero um diagnóstico.',
-      `_Prioridade ${prioridadeDe(r.prazo)} · ${r.prazo}_`,
-      '',
-      `*Nome:* ${r.nome}`,
-      `*Empresa:* ${r.empresa}`,
-      `*Negócio:* ${r.negocio} (${r.tamanho})`,
-      `*O que mais toma tempo:* ${r.dores.join('; ')}`,
-    ];
-    if (r.detalhe) linhas.push(`*O que se repete:* ${r.detalhe}`);
-    return linhas.join('\n');
-  }
-
-  function abre() {
-    form.reset();
-    form.querySelectorAll('[aria-invalid]').forEach((c) => c.removeAttribute('aria-invalid'));
-    form.querySelectorAll('.hl-diag__erro').forEach((e) => { e.hidden = true; });
-    campoOutro.hidden = true;
-    etapas.forEach((e, i) => { e.hidden = i !== 0; gsap.set(e, { clearProps: 'all' }); });
-    atual = 1;
-    mostra(1);
-    gsap.set(barra, { scaleX: 1 / TOTAL });
-    lenis?.stop();
-    dialogo.showModal();
-    form.elements.nome.focus();
-    if (!reduz) gsap.fromTo(dialogo, { y: 40, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.7, ease: 'sewzeh' });
-  }
-
-  function fecha() {
-    if (!dialogo.open) return;
-    const fim = () => { dialogo.close(); lenis?.start(); };
-    if (reduz) return fim();
-    gsap.to(dialogo, { y: 30, opacity: 0, duration: 0.35, ease: 'power2.in', onComplete: fim });
-  }
-
-  document.querySelectorAll('[data-diagnostico]').forEach((a) => a.addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    abre();
-  }));
-  $('.hl-diag__fecha').addEventListener('click', fecha);
-  dialogo.addEventListener('cancel', (e) => { e.preventDefault(); fecha(); });
-  dialogo.addEventListener('click', (e) => { if (e.target === dialogo) fecha(); });
-  btnVolta.addEventListener('click', () => mostra(atual - 1, -1));
-
-  form.addEventListener('change', (e) => {
-    if (e.target.name === 'negocio') {
-      campoOutro.hidden = e.target.value !== 'Outro';
-      if (!campoOutro.hidden) campoOutro.querySelector('input').focus();
-    }
-    if (e.target.matches('input')) etapa(atual).querySelector('.hl-diag__erro').hidden = true;
-  });
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!valida(atual)) return;
-    if (atual < TOTAL) return mostra(atual + 1);
-    const r = respostas();
-    // grava na fila sem esperar: o WhatsApp precisa abrir ainda dentro do clique (senão o navegador bloqueia a aba)
-    salvarDiagnostico(r).catch((erro) => console.warn('[diagnóstico] não entrou na fila:', erro));
-    window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(mensagem(r))}`, '_blank', 'noopener');
-    fecha();
-  });
 }
 
 // ---------- liga tudo ----------

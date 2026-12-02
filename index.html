@@ -3,16 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sewzeh Company.dev · automações e SaaS para pequenas e médias empresas</title>
-  <meta name="description" content="Sewzeh Company.dev: automações e SaaS que tiram o trabalho repetido da sua empresa. Para pequenas e médias empresas. Faça seu diagnóstico." />
+  <title>Aline Rocha · dados, automação e open source</title>
+  <meta name="description" content="Aline Rocha: entusiasta de dados e automação, sempre querendo aprender. Contribuições open source, projetos próprios e as ferramentas que uso." />
   <meta name="theme-color" content="#202020" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" as="image" href="/img/sewzeh-retrato.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="/img/retrato.webp" fetchpriority="high" />
   <!-- a cortina é preta: sem isso, a página pisca em branco antes do CSS chegar -->
   <style>html { background: #202020; }</style>
 </head>
 <body class="hl">
-  <!-- cortina: entrada da página e transição entre páginas -->
+  <!-- ícones: Simple Icons (CC0) e desenhos próprios para as ferramentas sem logo livre -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-python" viewBox="0 0 24 24"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></symbol>
+  <symbol id="i-fastapi" viewBox="0 0 24 24"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></symbol>
+  <symbol id="i-n8n" viewBox="0 0 24 24"><path d="M4.8 16.8c.45 0 .6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4H9c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c.45 0 .6-.15.6-.6s-.15-.6-.6-.6h-1.2c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H15c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H7.8c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H.6c-.45 0-.6.15-.6.6s.15.6.6.6h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6"/></symbol>
+  <symbol id="i-googleappsscript" viewBox="0 0 24 24"><path d="M12.363 2.54a3.136 3.136 0 0 0-.376.022 2.864 2.864 0 0 0-1.589.828c-.562.58-.82 1.115-.773 1.943-.01.264.193 1.023.272 1.274 1.115 3.546 2.09 6.75 3.26 10.279.08.246.168.486.267.72.02.047.035.046.048-.004.077-.297.174-.612.29-.945.894-2.576 1.772-5.14 2.633-7.696a.345.345 0 0 0 .004-.217 163.054 163.054 0 0 0-1.49-4.572 2.603 2.603 0 0 0-.704-.933c-.55-.46-1.166-.694-1.842-.7Zm9.078.117a2.734 2.734 0 0 0-2.878 1.828l-4.576 13.289a2.734 2.734 0 0 0 1.695 3.475l.12.04a2.734 2.734 0 0 0 3.475-1.694L23.85 6.307a2.734 2.734 0 0 0-1.695-3.476c-.233-.1-.506-.124-.716-.174ZM12.375 3.96a1.396 1.396 0 1 1 0 2.791 1.395 1.395 0 0 1 0-2.79zm8.809.07a1.402 1.402 0 1 1 0 2.803 1.402 1.402 0 0 1 0-2.803zM5.419 7.605a2.853 2.853 0 0 0-.468.052 2.683 2.683 0 0 0-1.337.627 2.62 2.62 0 0 0-.924 1.833 3.808 3.808 0 0 0 0 .648 2.52 2.52 0 0 0 .673 1.52c.221.238.465.454.732.648 3.043 2.21 6.08 4.43 9.108 6.664a.78.78 0 0 0 .158.089c.03-.043.032-.098.007-.167a17.409 17.409 0 0 0-.317-1.066 532.752 532.752 0 0 1-2.02-6.251 41.91 41.91 0 0 0-.497-1.477c-.967-.849-2.078-1.6-3.023-2.302A3.848 3.848 0 0 0 6.153 7.7a2.388 2.388 0 0 0-.734-.094Zm.02 1.424a1.398 1.398 0 1 1 0 2.796 1.398 1.398 0 0 1 0-2.796zm-2.458 6.792c-.733-.006-1.375.202-1.927.622a2.72 2.72 0 0 0-.95 1.45 2.78 2.78 0 0 0-.09 1.04 2.74 2.74 0 0 0 .695 1.583c.664.578 1.26.85 2 .945 1.42-.005 2.84-.012 4.262-.02h.418c2.277-.003 4.513-.002 6.706.003.148.005.28.003.392-.01.06-.005.091-.031.092-.077a10.656 10.656 0 0 0-.834-.653 488.746 488.746 0 0 1-6.57-4.815.236.236 0 0 0-.14-.047c-1.34-.003-2.691-.01-4.054-.02zm-.19 1.418a1.402 1.402 0 1 1 0 2.803 1.402 1.402 0 0 1 0-2.803zm13.874.002a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"/></symbol>
+  <symbol id="i-googlesheets" viewBox="0 0 24 24"><path d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></symbol>
+  <symbol id="i-postgresql" viewBox="0 0 24 24"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-navegador" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3.5h18A1.5 1.5 0 0 1 22.5 5v14a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 19V5A1.5 1.5 0 0 1 3 3.5Zm.5 5v10h17v-10h-17ZM5 5.25a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm3 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm3 3.75 7.5 3-3.2 1.1 2.6 2.6-1.3 1.3-2.6-2.6L13 17.5 11 9Z"/></symbol>
+    <symbol id="i-banco" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 5c0-1.7 3.6-3 8-3s8 1.3 8 3v14c0 1.7-3.6 3-8 3s-8-1.3-8-3V5Zm2 4.2v1.4c1.5.8 3.7 1.2 6 1.2s4.5-.4 6-1.2V9.2c-1.5.8-3.7 1.2-6 1.2s-4.5-.4-6-1.2Zm0 5v1.4c1.5.8 3.7 1.2 6 1.2s4.5-.4 6-1.2v-1.4c-1.5.8-3.7 1.2-6 1.2s-4.5-.4-6-1.2Z"/></symbol>
+    <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M3 13.5h4.5V21H3v-7.5Zm6.75-5h4.5V21h-4.5V8.5ZM16.5 3H21v18h-4.5V3Z"/></symbol>
+    <symbol id="u-email" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  </svg>
+
+  <!-- cortina: entrada da página -->
   <div class="hl-cortina" aria-hidden="true">
     <svg class="hl-cortina__simbolo" viewBox="0 0 410 410">
       <path d="M44.5344 277.277L194.037 326.371C195.048 326.703 196.138 326.166 196.5 325.158L252.22 169.73" />
@@ -21,25 +36,26 @@
   </div>
 
   <header class="hl-nav">
-    <a class="hl-nav__logo" href="/" aria-label="Sewzeh Company.dev">
-      <span class="hl-nav__logo-1">Sewzeh</span>
-      <span class="hl-nav__logo-2">Company<b>.dev</b></span>
+    <a class="hl-nav__logo" href="/" aria-label="Aline Rocha">
+      <span class="hl-nav__logo-1">Aline</span>
+      <span class="hl-nav__logo-2">Rocha<b>.dev</b></span>
     </a>
     <div class="hl-nav__acoes">
-      <a class="hl-btn" href="https://wa.me/%VITE_WHATSAPP%?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sewzeh%20e%20quero%20um%20diagn%C3%B3stico." target="_blank" rel="noopener" data-diagnostico><span class="hl-so-largo">Faça seu&nbsp;</span>diagnóstico</a>
+      <a class="hl-btn" href="#open-source"><span class="hl-so-largo">Ver&nbsp;</span>projetos</a>
       <div class="hl-contato">
         <button class="hl-btn hl-btn--linha" type="button" aria-expanded="false" aria-controls="hl-contato-menu">Contato <i aria-hidden="true"></i></button>
         <div class="hl-contato__menu" id="hl-contato-menu" hidden>
-          <a class="hl-contato__op" href="https://wa.me/%VITE_WHATSAPP%" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
-            <span><small>WhatsApp</small>%VITE_WHATSAPP_TEXTO%</span>
-          </a>
           <a class="hl-contato__op" href="mailto:sewzeh.companysp@gmail.com">
             <svg aria-hidden="true" class="hl-contato__traco"><use href="#u-email"/></svg>
             <span><small>E-mail</small>sewzeh.companysp@gmail.com</span>
           </a>
+          <a class="hl-contato__op" href="https://github.com/sewzehcompanysp-afk" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-github"/></svg>
+            <span><small>GitHub</small>sewzehcompanysp-afk</span>
+          </a>
         </div>
-      </div>    </div>
+      </div>
+    </div>
   </header>
 
   <!-- fundo fixo: curvas de nível + mancha clara que segue o mouse -->
@@ -48,7 +64,7 @@
   <div class="hl-track">
     <div class="hl-sticky">
       <div class="hl-janela">
-        <canvas class="hl-retrato" aria-label="Retrato da fundadora"></canvas>
+        <canvas class="hl-retrato" aria-label="Retrato de Aline Rocha"></canvas>
       </div>
 
       <svg class="hl-assinatura" viewBox="0 0 600 360" aria-hidden="true">
@@ -62,131 +78,43 @@
       <div class="hl-recado" aria-hidden="true">
         <svg class="hl-recado__simbolo" viewBox="0 0 410 410">
           <path d="M44.5344 277.277L194.037 326.371C195.048 326.703 196.138 326.166 196.5 325.158L252.22 169.73" />
-          <path d="M365.106 146.274L189.913 82.9547C188.885 82.5833 187.754 83.1253 187.391 84.1628L129.997 248.166" />
+      <path d="M365.106 146.274L189.913 82.9547C188.885 82.5833 187.754 83.1253 187.391 84.1628L129.997 248.166" />
         </svg>
       </div>
 
       <aside class="hl-ficha">
         <span class="hl-ficha__nome">5+</span>
-        <span class="hl-ficha__rotulo">anos no mercado</span>
-        <span class="hl-ficha__linha"></span>
-        <span class="hl-ficha__nome">30+</span>
-        <span class="hl-ficha__rotulo">projetos entregues</span>
+        <span class="hl-ficha__rotulo">anos automatizando operação</span>
         <span class="hl-ficha__linha"></span>
         <svg class="hl-ficha__icone" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z" />
           <path d="M6 11.3v4.2c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.2" />
           <path d="M22 9.5v5.5" />
         </svg>
-        <span class="hl-ficha__rotulo">Ciência de Dados<br /> FATEC Jundiaí</span>
+        <span class="hl-ficha__rotulo">Ciência de Dados<br /> FATEC Jundiaí · cursando</span>
       </aside>
 
       <p class="hl-dica">Passe o mouse no retrato · role a página</p>
     </div>
   </div>
 
-  <!-- @secao icones -->
-
   <main class="hl-conteudo">
-    <!-- objetivo da empresa: o texto acende palavra por palavra com a rolagem -->
-    <section class="hl-sec hl-objetivo" id="objetivo">
-      <span class="hl-rotulo">01 / Por que a Sewzeh</span>
-      <p class="hl-manifesto">A Sewzeh Company.dev existe para tirar o trabalho repetido da sua empresa. Relatórios que se atualizam sozinhos, arquivos que se juntam num clique e painéis que avisam antes de o turno fechar no vermelho. <em>Você cuida do negócio. A gente facilita o processo.</em></p>
-
-      <div class="hl-numeros">
-        <div><strong>5+</strong><span>anos automatizando operação e logística</span></div>
-        <div><strong>30+</strong><span>projetos entregues</span></div>
+    <!-- sobre: o texto acende palavra por palavra com a rolagem -->
+    <section class="hl-sec hl-sobre" id="sobre">
+      <span class="hl-rotulo">01 / Sobre mim</span>
+      <p class="hl-manifesto">Entusiasta de dados e automação, sempre querendo aprender. <em>Aprendo construindo, e agora construo em público.</em></p>
+      <div class="hl-bio">
+        <p>Sou a <strong>Aline Rocha</strong>. Há mais de 5 anos automatizo operação e logística: relatórios que se atualizam sozinhos, robôs que tiram dados de sistemas e painéis que avisam antes de o turno fechar no vermelho.</p>
+        <p>Curso <strong>Ciência de Dados na FATEC Jundiaí</strong> e uso o open source para aprender mais rápido: contribuo em projetos de Python e automação, pratico inglês no caminho e construo os meus próprios projetos, abertos a colaboração.</p>
       </div>
-
-      <ol class="hl-passos">
-        <li><span>01</span><strong>Diagnóstico</strong><p>Mapeamos o que se repete, quanto tempo custa e onde o erro acontece.</p></li>
-        <li><span>02</span><strong>Desenho</strong><p>Fluxo, regras e o que continua na mão de uma pessoa.</p></li>
-        <li><span>03</span><strong>Protótipo</strong><p>Uma primeira versão rodando com os seus próprios arquivos.</p></li>
-        <li><span>04</span><strong>Construção</strong><p>Integrações, painel, alertas e testes de ponta a ponta.</p></li>
-        <li><span>05</span><strong>No ar</strong><p>Acompanhamos as primeiras semanas, ajustamos com números e deixamos o manual.</p></li>
-      </ol>
-    </section>
-
-    <!-- projetos: linhas grandes; no hover a tela do projeto segue o mouse -->
-    <section class="hl-sec hl-projetos" id="projetos">
-      <div class="hl-sec__topo">
-        <span class="hl-rotulo">02 / Projetos</span>
-        <h2 class="hl-titulo">Trabalho que roda <span>sozinho.</span></h2>
-      </div>
-      <ul class="hl-lista">
-        <li class="hl-proj">
-          <a href="/demos/curriculo.html" target="_blank" rel="noopener" data-img="/img/proj-curriculo.webp">
-            <span class="hl-proj__num">01</span>
-            <span class="hl-proj__nome">Adaptador de Currículo</span>
-            <span class="hl-proj__meta">Agentes de IA / 2026</span>
-            <span class="hl-proj__desc">Ajusta o currículo à vaga sem inventar nada: a aderência sobe de 54% para 79%.</span>
-            <img class="hl-proj__img" src="/img/proj-curriculo.webp" width="1600" height="1000" alt="Tela do Adaptador de Currículo" loading="lazy" />
-            <span class="hl-proj__cta">Teste a demo ↗</span>
-          </a>
-        </li>
-        <li class="hl-proj">
-          <a href="/demos/rastreio.html" target="_blank" rel="noopener" data-img="/img/proj-rastreio.webp">
-            <span class="hl-proj__num">02</span>
-            <span class="hl-proj__nome">Unificador de Rastreio</span>
-            <span class="hl-proj__meta">Automação / 2026</span>
-            <span class="hl-proj__desc">Junta os exports das transportadoras num arquivo só, com os códigos únicos e os repetidos.</span>
-            <img class="hl-proj__img" src="/img/proj-rastreio.webp" width="1600" height="1000" alt="Tela do Unificador de Rastreio" loading="lazy" />
-            <span class="hl-proj__cta">Teste a demo ↗</span>
-          </a>
-        </li>
-        <li class="hl-proj">
-          <a href="/demos/opspulse.html" target="_blank" rel="noopener" data-img="/img/proj-opspulse.webp">
-            <span class="hl-proj__num">03</span>
-            <span class="hl-proj__nome">OpsPulse</span>
-            <span class="hl-proj__meta">Dados / 2026</span>
-            <span class="hl-proj__desc">O farol do turno: atingimento, projeção de fechamento e alerta por área.</span>
-            <img class="hl-proj__img" src="/img/proj-opspulse.webp" width="1600" height="1000" alt="Tela do OpsPulse" loading="lazy" />
-            <span class="hl-proj__cta">Teste a demo ↗</span>
-          </a>
-        </li>
-      </ul>
-      <div class="hl-flutua" aria-hidden="true"><div class="hl-flutua__trilho"></div></div>
-    </section>
-
-    <!-- ferramentas: duas faixas que correm sozinhas e aceleram com a rolagem -->
-    <section class="hl-sec hl-ferramentas" id="ferramentas">
-      <div class="hl-sec__topo">
-        <span class="hl-rotulo">03 / Ferramentas</span>
-        <h2 class="hl-titulo">As ferramentas <span>de sempre.</span></h2>
-        <p class="hl-sub">Primeiro entendemos o processo, depois escolhemos a ferramenta.</p>
-      </div>
-      <div class="hl-faixa" data-dir="-1">
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-python"/></svg>Python</li>
-          <li><svg aria-hidden="true"><use href="#i-typescript"/></svg>TypeScript</li>
-          <li><svg aria-hidden="true"><use href="#i-postgresql"/></svg>Postgres</li>
-          <li><svg aria-hidden="true"><use href="#i-n8n"/></svg>n8n</li>
-          <li><svg aria-hidden="true"><use href="#i-claude"/></svg>Claude</li>
-          <li><svg aria-hidden="true"><use href="#i-docker"/></svg>Docker</li>
-        </ul>
-      </div>
-      <div class="hl-faixa" data-dir="1">
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-supabase"/></svg>Supabase</li>
-          <li><svg aria-hidden="true"><use href="#i-fastapi"/></svg>FastAPI</li>
-          <li><svg aria-hidden="true"><use href="#i-redis"/></svg>Redis</li>
-          <li><svg aria-hidden="true"><use href="#i-langchain"/></svg>LangChain</li>
-          <li><svg aria-hidden="true"><use href="#i-nodedotjs"/></svg>Node.js</li>
-          <li><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp API</li>
-        </ul>
-      </div>
-      <ul class="hl-servicos">
-        <li>Automação de processos</li><li>Planilhas que se atualizam</li><li>Painéis de KPI</li>
-        <li>SaaS sob medida</li><li>Agentes de IA</li><li>Logística</li><li>Relatórios automáticos</li>
-      </ul>
     </section>
 
     <!-- open source: os itens escolhidos ficam em public/portfolio.json; status, descrição e estrelas vêm do GitHub na hora -->
     <section class="hl-sec hl-oss" id="open-source">
       <div class="hl-sec__topo">
-        <span class="hl-rotulo">04 / Open Source</span>
+        <span class="hl-rotulo">02 / Open Source</span>
         <h2 class="hl-titulo">Código aberto, <span>em público.</span></h2>
-        <p class="hl-sub">Contribuições em projetos open source e projetos próprios abertos a colaboração, direto do GitHub.</p>
+        <p class="hl-sub">As contribuições em projetos open source e os meus projetos abertos a colaboração, direto do GitHub.</p>
       </div>
       <div class="hl-oss__grade">
         <div class="hl-oss__bloco">
@@ -203,102 +131,48 @@
         </div>
       </div>
       <a class="hl-oss__perfil" href="https://github.com/sewzehcompanysp-afk" target="_blank" rel="noopener">
-        <svg aria-hidden="true"><use href="#u-github"/></svg>Acompanhe no GitHub ↗
+        <svg aria-hidden="true"><use href="#i-github"/></svg>Acompanhe no GitHub ↗
       </a>
     </section>
 
+    <!-- ferramentas: duas faixas que correm sozinhas e aceleram com a rolagem -->
+    <section class="hl-sec hl-ferramentas" id="ferramentas">
+      <div class="hl-sec__topo">
+        <span class="hl-rotulo">03 / Ferramentas</span>
+        <h2 class="hl-titulo">Dados e <span>automação.</span></h2>
+        <p class="hl-sub">Tirar o dado de onde ele está, tratar e entregar pronto, sem ninguém precisar copiar e colar.</p>
+      </div>
+      <div class="hl-faixa" data-dir="-1">
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-python"/></svg>Python</li>
+          <li><svg aria-hidden="true"><use href="#i-navegador"/></svg>Playwright</li>
+          <li><svg aria-hidden="true"><use href="#i-fastapi"/></svg>FastAPI</li>
+          <li><svg aria-hidden="true"><use href="#i-n8n"/></svg>n8n</li>
+          <li><svg aria-hidden="true"><use href="#i-googleappsscript"/></svg>Apps Script</li>
+        </ul>
+      </div>
+      <div class="hl-faixa" data-dir="1">
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-banco"/></svg>SQL Server</li>
+          <li><svg aria-hidden="true"><use href="#i-postgresql"/></svg>PostgreSQL</li>
+          <li><svg aria-hidden="true"><use href="#i-grafico"/></svg>Power BI</li>
+          <li><svg aria-hidden="true"><use href="#i-googlesheets"/></svg>Google Sheets</li>
+        </ul>
+      </div>
+    </section>
+
     <!-- fecho -->
-    <section class="hl-sec hl-fecho">
-      <p class="hl-fecho__frase">Automação boa é a que você esquece <span>que está rodando.</span></p>
-      <p class="hl-fecho__texto">Respondo em até um dia útil com um diagnóstico: o que dá para automatizar, em quanto tempo e quanto custa.</p>
-      <a class="hl-btn hl-btn--grande" href="https://wa.me/%VITE_WHATSAPP%?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sewzeh%20e%20quero%20um%20diagn%C3%B3stico." target="_blank" rel="noopener" data-diagnostico>Faça seu diagnóstico</a>
-      <p class="hl-fecho__pe">Aline Rocha · Fundadora &amp; dev · Sewzeh Company.dev</p>
+    <section class="hl-sec hl-fecho" id="contato">
+      <p class="hl-fecho__frase">Vamos construir <span>juntos?</span></p>
+      <p class="hl-fecho__texto">Mantém um projeto open source de dados ou automação, ou quer colaborar nos meus? Me chama.</p>
+      <div class="hl-fecho__links">
+        <a class="hl-btn hl-btn--grande" href="mailto:sewzeh.companysp@gmail.com">Mande um e-mail</a>
+        <a class="hl-btn hl-btn--grande hl-btn--linha" href="https://github.com/sewzehcompanysp-afk" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <p class="hl-fecho__pe">Aline Rocha · Dados, automação e open source</p>
     </section>
   </main>
 
-  <!-- diagnóstico: 4 perguntas rápidas e a mensagem pronta vai para o WhatsApp -->
-  <dialog class="hl-diag" aria-labelledby="hl-diag-titulo">
-    <form class="hl-diag__form" novalidate>
-      <div class="hl-diag__cab">
-        <svg class="hl-diag__simbolo" viewBox="0 0 410 410" aria-hidden="true"><path d="M44.5344 277.277L194.037 326.371C195.048 326.703 196.138 326.166 196.5 325.158L252.22 169.73M365.106 146.274L189.913 82.9547C188.885 82.5833 187.754 83.1253 187.391 84.1628L129.997 248.166"/></svg>
-        <span class="hl-diag__passo" aria-live="polite">Passo <b>1</b> de 4</span>
-        <button class="hl-diag__fecha" type="button" aria-label="Fechar o diagnóstico">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
-        </button>
-      </div>
-      <div class="hl-diag__barra" aria-hidden="true"><i></i></div>
-
-      <h2 class="hl-diag__titulo" id="hl-diag-titulo">Faça seu diagnóstico</h2>
-
-      <div class="hl-diag__palco">
-        <!-- 1 -->
-        <fieldset class="hl-diag__etapa" data-etapa="1">
-          <legend>Para começar, quem é você?</legend>
-          <label class="hl-campo"><span>Seu nome</span><input name="nome" type="text" autocomplete="name" required autofocus /></label>
-          <label class="hl-campo"><span>Nome da empresa</span><input name="empresa" type="text" autocomplete="organization" required /></label>
-          <label class="hl-campo"><span>Seu WhatsApp <em>(opcional, para retornarmos se a conversa não chegar)</em></span><input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" /></label>
-          <p class="hl-diag__erro" hidden>Preencha seu nome e o da empresa.</p>
-        </fieldset>
-
-        <!-- 2 -->
-        <fieldset class="hl-diag__etapa" data-etapa="2" hidden>
-          <legend>Qual é o tipo de negócio?</legend>
-          <div class="hl-chips">
-            <label><input type="radio" name="negocio" value="Comércio / varejo" required /><span>Comércio / varejo</span></label>
-            <label><input type="radio" name="negocio" value="Indústria" /><span>Indústria</span></label>
-            <label><input type="radio" name="negocio" value="Logística / transporte" /><span>Logística / transporte</span></label>
-            <label><input type="radio" name="negocio" value="Serviços" /><span>Serviços</span></label>
-            <label><input type="radio" name="negocio" value="Saúde" /><span>Saúde</span></label>
-            <label><input type="radio" name="negocio" value="Outro" /><span>Outro</span></label>
-          </div>
-          <label class="hl-campo hl-diag__outro" hidden><span>Qual?</span><input name="negocio_outro" type="text" /></label>
-          <p class="hl-diag__sub">Quantas pessoas trabalham na empresa?</p>
-          <div class="hl-chips">
-            <label><input type="radio" name="tamanho" value="Só eu" required /><span>Só eu</span></label>
-            <label><input type="radio" name="tamanho" value="2 a 10 pessoas" /><span>2 a 10</span></label>
-            <label><input type="radio" name="tamanho" value="11 a 50 pessoas" /><span>11 a 50</span></label>
-            <label><input type="radio" name="tamanho" value="Mais de 50 pessoas" /><span>Mais de 50</span></label>
-          </div>
-          <p class="hl-diag__erro" hidden>Escolha o tipo de negócio e o tamanho.</p>
-        </fieldset>
-
-        <!-- 3 -->
-        <fieldset class="hl-diag__etapa" data-etapa="3" hidden>
-          <legend>O que mais toma tempo hoje?</legend>
-          <p class="hl-diag__sub">Pode marcar mais de um.</p>
-          <div class="hl-chips">
-            <label><input type="checkbox" name="dor" value="Planilhas e relatórios feitos à mão" /><span>Planilhas e relatórios à mão</span></label>
-            <label><input type="checkbox" name="dor" value="Juntar arquivos e dados de vários lugares" /><span>Juntar arquivos e dados</span></label>
-            <label><input type="checkbox" name="dor" value="Atendimento no WhatsApp" /><span>Atendimento no WhatsApp</span></label>
-            <label><input type="checkbox" name="dor" value="Controle de pedidos e estoque" /><span>Pedidos e estoque</span></label>
-            <label><input type="checkbox" name="dor" value="Acompanhar indicadores e metas" /><span>Acompanhar indicadores</span></label>
-            <label><input type="checkbox" name="dor" value="Outra coisa" /><span>Outra coisa</span></label>
-          </div>
-          <p class="hl-diag__erro" hidden>Marque pelo menos uma opção.</p>
-        </fieldset>
-
-        <!-- 4 -->
-        <fieldset class="hl-diag__etapa" data-etapa="4" hidden>
-          <legend>Conte em poucas palavras</legend>
-          <label class="hl-campo"><span>O que se repete toda semana? <em>(opcional)</em></span><textarea name="detalhe" rows="3" placeholder="Ex.: todo dia junto 3 planilhas das transportadoras para mandar ao cliente"></textarea></label>
-          <p class="hl-diag__sub">Quando quer resolver isso?</p>
-          <div class="hl-chips">
-            <label><input type="radio" name="prazo" value="O quanto antes" required /><span>O quanto antes</span></label>
-            <label><input type="radio" name="prazo" value="Nos próximos meses" /><span>Nos próximos meses</span></label>
-            <label><input type="radio" name="prazo" value="Só estou pesquisando" /><span>Só pesquisando</span></label>
-          </div>
-          <p class="hl-diag__erro" hidden>Escolha quando quer resolver.</p>
-        </fieldset>
-      </div>
-
-      <div class="hl-diag__pe">
-        <button class="hl-diag__volta" type="button" hidden>Voltar</button>
-        <button class="hl-btn hl-diag__segue" type="submit">Continuar</button>
-      </div>
-      <p class="hl-diag__aviso">Suas respostas ficam guardadas só para a Sewzeh organizar a fila de atendimento e também vão na mensagem do WhatsApp, que você revisa antes de enviar.</p>
-    </form>
-  </dialog>
-
-  <script type="module" src="/src/lab/hero-lab.js"></script>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
