@@ -1,0 +1,22 @@
+node_modules
+dist
+.env.local
+
+# privado: estratégia comercial, notas internas, prévias e dados do banco
+comercial/
+CLAUDE.md
+AGENTS.md
+oferta.html
+src/lab/oferta.*
+supabase/
+fonte/
+
+# versão anterior do site (feita a partir de um kit de terceiros): fica só na máquina
+site-antigo.html
+src/main.js
+src/estilo.js
+src/motion/
+src/styles/*
+!src/styles/tokens.css
+src/sections/*
+!src/sections/icones.html

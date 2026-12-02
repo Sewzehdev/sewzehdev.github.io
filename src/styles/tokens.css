@@ -1,0 +1,97 @@
+/* Sewzeh Company: tokens. 60% Storm Grey (#717780, o fundo), 30% Matte Black (#202020: títulos, cards,
+   superfícies, palavras de destaque), 10% Safety Orange (#FF6700: só em bloco). Os nomes "vermelho" vêm da demo:
+   aqui são o laranja (bloco) e o preto fosco (texto de destaque), porque laranja sobre o cinza não se lê. */
+:root {
+  --storm: #717780;
+  --matte: #202020;
+  --safety: #ff6700;
+
+  /* página: Storm Grey com grão fino por cima (base.css) */
+  --pagina: var(--storm);
+  --texto: #ffffff;
+  --branco: var(--matte);      /* letra sobre o laranja (botões, play, alça): preto fosco, que tem contraste */
+  --texto-2: #f3f4f6;          /* parágrafos */
+  --texto-3: var(--matte);     /* rótulos, legendas */
+  --fio: rgba(32, 32, 32, 0.2);
+  --fio-forte: rgba(32, 32, 32, 0.36);
+
+  /* acento: laranja em bloco; destaque em texto no preto fosco */
+  --vermelho: var(--safety);   /* botão, ponto quadrado, anéis, alça */
+  --vermelho-texto: var(--matte); /* números, rótulos e palavras de destaque sobre o cinza */
+  --vermelho-sombra: rgba(255, 103, 0, 0.45);
+  --titulo-topo: #202020;      /* PORTFÓLIO: preto fosco que se dissolve no cinza */
+  --titulo-meio: #34373c;
+  --titulo-pe: #63686f;
+  --card-topo: #262626;        /* card do Sobre: Matte Black */
+  --card-pe: #161616;
+
+  /* superfícies */
+  --cartao: var(--matte);
+  --cartao-borda: rgba(32, 32, 32, 0.4);
+
+  /* ferramenta dos agentes (seleção, etiqueta de medida, placeholder) */
+  --sel: #3ea2ff;
+  --sel-etiqueta: #1b8cf2;
+  --marcador: rgba(32, 32, 32, 0.22);            /* caixa pequena (texto, botão) */
+  --marcador-grande: rgba(32, 32, 32, 0.08);     /* caixa grande (foto, título, card) */
+  --marcador-quadro: rgba(32, 32, 32, 0.04);     /* o fundo de rascunho: só um tom abaixo do cinza */
+
+  /* tipos (todos OFL, pelo Fontsource) */
+  --display: 'Anton', 'Bebas Neue', 'Arial Narrow', Impact, sans-serif;
+  --mao: 'Caveat Variable', 'Segoe Script', cursive;
+  --sans: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* escala de cena (hero): 1 = 1 px num quadro de 1440×900; acompanha a largura e a altura da tela, o que vier
+     primeiro, para o hero inteiro caber na primeira tela. Em tela larga e baixa (notebook de 768 de altura) não
+     encolhe abaixo de 80% do que a largura pede. */
+  --u: max(100vw / 1440 * 0.8, min(100vw / 1440, 100svh / 900));
+  --margem: calc(56 * var(--u));
+
+  /* escala de site (seções abaixo do hero): 1 px a partir de 1280, só encolhe abaixo; nunca cresce */
+  --su: min(1px, 100vw / 1280);
+  --s-h2: calc(64 * var(--su));
+  --s-h2-grot: calc(48 * var(--su));
+  --s-fecho: calc(80 * var(--su));
+  --s-h3: calc(22 * var(--su));
+  --s-corpo: calc(18 * var(--su));
+  --s-pequeno: calc(15 * var(--su));
+  --s-rotulo: 13px;
+  --s-numero: calc(44 * var(--su));
+  --s-folga: calc(120 * var(--su));
+  --s-titulo-conteudo: calc(48 * var(--su));
+  --s-largura: 1280px;
+  --s-margem: calc(48 * var(--su));
+
+  /* movimento */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-troca: cubic-bezier(0.77, 0, 0.175, 1);
+  --t-micro: 0.16s;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --u: calc(100vw / 390);
+    --margem: 20px;
+    --su: min(1px, 100vw / 390);
+    --s-h2: calc(40 * var(--su));
+    --s-h2-grot: calc(32 * var(--su));
+    --s-fecho: calc(46 * var(--su));
+    --s-h3: calc(20 * var(--su));
+    --s-corpo: calc(16 * var(--su));
+    --s-pequeno: calc(15 * var(--su));
+    --s-rotulo: 12px;
+    --s-numero: calc(32 * var(--su));
+    --s-folga: calc(88 * var(--su));
+    --s-titulo-conteudo: calc(32 * var(--su));
+    --s-margem: 20px;
+  }
+}
+
+/* ?reel (ou ?reel=0.75): gravar a tela com o celular. Só o branco das letras desce (o celular estoura os brancos);
+   vermelhos, foto, telas dos projetos e cinzas ficam como estão. --reel vem do script do index.html. */
+html.reel {
+  --texto: rgb(calc(243 * var(--reel)) calc(238 * var(--reel)) calc(236 * var(--reel)));
+  --branco: rgb(calc(255 * var(--reel)) calc(255 * var(--reel)) calc(255 * var(--reel)));
+  scrollbar-width: none;
+}
+html.reel::-webkit-scrollbar { display: none; }

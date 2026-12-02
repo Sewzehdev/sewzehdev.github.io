@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sewzeh Company.dev · automações e SaaS para pequenas e médias empresas</title>
+  <meta name="description" content="Sewzeh Company.dev: automações e SaaS que tiram o trabalho repetido da sua empresa. Para pequenas e médias empresas. Faça seu diagnóstico." />
+  <meta name="theme-color" content="#202020" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="/img/sewzeh-retrato.webp" fetchpriority="high" />
+  <!-- a cortina é preta: sem isso, a página pisca em branco antes do CSS chegar -->
+  <style>html { background: #202020; }</style>
+</head>
+<body class="hl">
+  <!-- cortina: entrada da página e transição entre páginas -->
+  <div class="hl-cortina" aria-hidden="true">
+    <svg class="hl-cortina__simbolo" viewBox="0 0 410 410">
+      <path d="M44.5344 277.277L194.037 326.371C195.048 326.703 196.138 326.166 196.5 325.158L252.22 169.73" />
+      <path d="M365.106 146.274L189.913 82.9547C188.885 82.5833 187.754 83.1253 187.391 84.1628L129.997 248.166" />
+    </svg>
+  </div>
+
+  <header class="hl-nav">
+    <a class="hl-nav__logo" href="/" aria-label="Sewzeh Company.dev">
+      <span class="hl-nav__logo-1">Sewzeh</span>
+      <span class="hl-nav__logo-2">Company<b>.dev</b></span>
+    </a>
+    <div class="hl-nav__acoes">
+      <a class="hl-btn" href="https://wa.me/%VITE_WHATSAPP%?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sewzeh%20e%20quero%20um%20diagn%C3%B3stico." target="_blank" rel="noopener" data-diagnostico><span class="hl-so-largo">Faça seu&nbsp;</span>diagnóstico</a>
+      <div class="hl-contato">
+        <button class="hl-btn hl-btn--linha" type="button" aria-expanded="false" aria-controls="hl-contato-menu">Contato <i aria-hidden="true"></i></button>
+        <div class="hl-contato__menu" id="hl-contato-menu" hidden>
+          <a class="hl-contato__op" href="https://wa.me/%VITE_WHATSAPP%" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            <span><small>WhatsApp</small>%VITE_WHATSAPP_TEXTO%</span>
+          </a>
+          <a class="hl-contato__op" href="mailto:sewzeh.companysp@gmail.com">
+            <svg aria-hidden="true" class="hl-contato__traco"><use href="#u-email"/></svg>
+            <span><small>E-mail</small>sewzeh.companysp@gmail.com</span>
+          </a>
+        </div>
+      </div>    </div>
+  </header>
+
+  <!-- fundo fixo: curvas de nível + mancha clara que segue o mouse -->
+  <canvas class="hl-fundo" aria-hidden="true"></canvas>
+
+  <div class="hl-track">
+    <div class="hl-sticky">
+      <div class="hl-janela">
+        <canvas class="hl-retrato" aria-label="Retrato da fundadora"></canvas>
+      </div>
+
+      <svg class="hl-assinatura" viewBox="0 0 600 360" aria-hidden="true">
+        <path d="M70 250 C 40 170 150 90 230 120 C 300 146 210 220 150 232 C 110 240 130 180 190 170
+                 C 260 158 330 150 360 110 C 380 82 350 70 334 96 C 310 136 300 220 320 250
+                 C 336 274 370 220 390 196 C 404 180 410 204 420 214 C 436 230 460 190 480 176
+                 C 520 150 560 160 540 190" />
+        <path d="M60 300 C 200 270 380 262 560 236" />
+      </svg>
+
+      <div class="hl-recado" aria-hidden="true">
+        <svg class="hl-recado__simbolo" viewBox="0 0 410 410">
+          <path d="M44.5344 277.277L194.037 326.371C195.048 326.703 196.138 326.166 196.5 325.158L252.22 169.73" />
+          <path d="M365.106 146.274L189.913 82.9547C188.885 82.5833 187.754 83.1253 187.391 84.1628L129.997 248.166" />
+        </svg>
+      </div>
+
+      <aside class="hl-ficha">
+        <span class="hl-ficha__nome">5+</span>
+        <span class="hl-ficha__rotulo">anos no mercado</span>
+        <span class="hl-ficha__linha"></span>
+        <span class="hl-ficha__nome">30+</span>
+        <span class="hl-ficha__rotulo">projetos entregues</span>
+        <span class="hl-ficha__linha"></span>
+        <svg class="hl-ficha__icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z" />
+          <path d="M6 11.3v4.2c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.2" />
+          <path d="M22 9.5v5.5" />
+        </svg>
+        <span class="hl-ficha__rotulo">Ciência de Dados<br /> FATEC Jundiaí</span>
+      </aside>
+
+      <p class="hl-dica">Passe o mouse no retrato · role a página</p>
+    </div>
+  </div>
+
+  <!-- @secao icones -->
+
+  <main class="hl-conteudo">
+    <!-- objetivo da empresa: o texto acende palavra por palavra com a rolagem -->
+    <section class="hl-sec hl-objetivo" id="objetivo">
+      <span class="hl-rotulo">01 / Por que a Sewzeh</span>
+      <p class="hl-manifesto">A Sewzeh Company.dev existe para tirar o trabalho repetido da sua empresa. Relatórios que se atualizam sozinhos, arquivos que se juntam num clique e painéis que avisam antes de o turno fechar no vermelho. <em>Você cuida do negócio. A gente facilita o processo.</em></p>
+
+      <div class="hl-numeros">
+        <div><strong>5+</strong><span>anos automatizando operação e logística</span></div>
+        <div><strong>30+</strong><span>projetos entregues</span></div>
+      </div>
+
+      <ol class="hl-passos">
+        <li><span>01</span><strong>Diagnóstico</strong><p>Mapeamos o que se repete, quanto tempo custa e onde o erro acontece.</p></li>
+        <li><span>02</span><strong>Desenho</strong><p>Fluxo, regras e o que continua na mão de uma pessoa.</p></li>
+        <li><span>03</span><strong>Protótipo</strong><p>Uma primeira versão rodando com os seus próprios arquivos.</p></li>
+        <li><span>04</span><strong>Construção</strong><p>Integrações, painel, alertas e testes de ponta a ponta.</p></li>
+        <li><span>05</span><strong>No ar</strong><p>Acompanhamos as primeiras semanas, ajustamos com números e deixamos o manual.</p></li>
+      </ol>
+    </section>
+
+    <!-- projetos: linhas grandes; no hover a tela do projeto segue o mouse -->
+    <section class="hl-sec hl-projetos" id="projetos">
+      <div class="hl-sec__topo">
+        <span class="hl-rotulo">02 / Projetos</span>
+        <h2 class="hl-titulo">Trabalho que roda <span>sozinho.</span></h2>
+      </div>
+      <ul class="hl-lista">
+        <li class="hl-proj">
+          <a href="/demos/curriculo.html" target="_blank" rel="noopener" data-img="/img/proj-curriculo.webp">
+            <span class="hl-proj__num">01</span>
+            <span class="hl-proj__nome">Adaptador de Currículo</span>
+            <span class="hl-proj__meta">Agentes de IA / 2026</span>
+            <span class="hl-proj__desc">Ajusta o currículo à vaga sem inventar nada: a aderência sobe de 54% para 79%.</span>
+            <img class="hl-proj__img" src="/img/proj-curriculo.webp" width="1600" height="1000" alt="Tela do Adaptador de Currículo" loading="lazy" />
+            <span class="hl-proj__cta">Teste a demo ↗</span>
+          </a>
+        </li>
+        <li class="hl-proj">
+          <a href="/demos/rastreio.html" target="_blank" rel="noopener" data-img="/img/proj-rastreio.webp">
+            <span class="hl-proj__num">02</span>
+            <span class="hl-proj__nome">Unificador de Rastreio</span>
+            <span class="hl-proj__meta">Automação / 2026</span>
+            <span class="hl-proj__desc">Junta os exports das transportadoras num arquivo só, com os códigos únicos e os repetidos.</span>
+            <img class="hl-proj__img" src="/img/proj-rastreio.webp" width="1600" height="1000" alt="Tela do Unificador de Rastreio" loading="lazy" />
+            <span class="hl-proj__cta">Teste a demo ↗</span>
+          </a>
+        </li>
+        <li class="hl-proj">
+          <a href="/demos/opspulse.html" target="_blank" rel="noopener" data-img="/img/proj-opspulse.webp">
+            <span class="hl-proj__num">03</span>
+            <span class="hl-proj__nome">OpsPulse</span>
+            <span class="hl-proj__meta">Dados / 2026</span>
+            <span class="hl-proj__desc">O farol do turno: atingimento, projeção de fechamento e alerta por área.</span>
+            <img class="hl-proj__img" src="/img/proj-opspulse.webp" width="1600" height="1000" alt="Tela do OpsPulse" loading="lazy" />
+            <span class="hl-proj__cta">Teste a demo ↗</span>
+          </a>
+        </li>
+      </ul>
+      <div class="hl-flutua" aria-hidden="true"><div class="hl-flutua__trilho"></div></div>
+    </section>
+
+    <!-- ferramentas: duas faixas que correm sozinhas e aceleram com a rolagem -->
+    <section class="hl-sec hl-ferramentas" id="ferramentas">
+      <div class="hl-sec__topo">
+        <span class="hl-rotulo">03 / Ferramentas</span>
+        <h2 class="hl-titulo">As ferramentas <span>de sempre.</span></h2>
+        <p class="hl-sub">Primeiro entendemos o processo, depois escolhemos a ferramenta.</p>
+      </div>
+      <div class="hl-faixa" data-dir="-1">
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-python"/></svg>Python</li>
+          <li><svg aria-hidden="true"><use href="#i-typescript"/></svg>TypeScript</li>
+          <li><svg aria-hidden="true"><use href="#i-postgresql"/></svg>Postgres</li>
+          <li><svg aria-hidden="true"><use href="#i-n8n"/></svg>n8n</li>
+          <li><svg aria-hidden="true"><use href="#i-claude"/></svg>Claude</li>
+          <li><svg aria-hidden="true"><use href="#i-docker"/></svg>Docker</li>
+        </ul>
+      </div>
+      <div class="hl-faixa" data-dir="1">
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-supabase"/></svg>Supabase</li>
+          <li><svg aria-hidden="true"><use href="#i-fastapi"/></svg>FastAPI</li>
+          <li><svg aria-hidden="true"><use href="#i-redis"/></svg>Redis</li>
+          <li><svg aria-hidden="true"><use href="#i-langchain"/></svg>LangChain</li>
+          <li><svg aria-hidden="true"><use href="#i-nodedotjs"/></svg>Node.js</li>
+          <li><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp API</li>
+        </ul>
+      </div>
+      <ul class="hl-servicos">
+        <li>Automação de processos</li><li>Planilhas que se atualizam</li><li>Painéis de KPI</li>
+        <li>SaaS sob medida</li><li>Agentes de IA</li><li>Logística</li><li>Relatórios automáticos</li>
+      </ul>
+    </section>
+
+    <!-- open source: os itens escolhidos ficam em public/portfolio.json; status, descrição e estrelas vêm do GitHub na hora -->
+    <section class="hl-sec hl-oss" id="open-source">
+      <div class="hl-sec__topo">
+        <span class="hl-rotulo">04 / Open Source</span>
+        <h2 class="hl-titulo">Código aberto, <span>em público.</span></h2>
+        <p class="hl-sub">Contribuições em projetos open source e projetos próprios abertos a colaboração, direto do GitHub.</p>
+      </div>
+      <div class="hl-oss__grade">
+        <div class="hl-oss__bloco">
+          <h3 class="hl-oss__cab">Contribuições</h3>
+          <ul class="hl-oss__lista" data-oss="prs">
+            <li class="hl-oss__vazio">Primeiras contribuições a caminho.</li>
+          </ul>
+        </div>
+        <div class="hl-oss__bloco">
+          <h3 class="hl-oss__cab">Projetos próprios</h3>
+          <ul class="hl-oss__lista" data-oss="projetos">
+            <li class="hl-oss__vazio">O primeiro projeto aberto está em construção.</li>
+          </ul>
+        </div>
+      </div>
+      <a class="hl-oss__perfil" href="https://github.com/sewzehcompanysp-afk" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#u-github"/></svg>Acompanhe no GitHub ↗
+      </a>
+    </section>
+
+    <!-- fecho -->
+    <section class="hl-sec hl-fecho">
+      <p class="hl-fecho__frase">Automação boa é a que você esquece <span>que está rodando.</span></p>
+      <p class="hl-fecho__texto">Respondo em até um dia útil com um diagnóstico: o que dá para automatizar, em quanto tempo e quanto custa.</p>
+      <a class="hl-btn hl-btn--grande" href="https://wa.me/%VITE_WHATSAPP%?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Sewzeh%20e%20quero%20um%20diagn%C3%B3stico." target="_blank" rel="noopener" data-diagnostico>Faça seu diagnóstico</a>
+      <p class="hl-fecho__pe">Aline Rocha · Fundadora &amp; dev · Sewzeh Company.dev</p>
+    </section>
+  </main>
+
+  <!-- diagnóstico: 4 perguntas rápidas e a mensagem pronta vai para o WhatsApp -->
+  <dialog class="hl-diag" aria-labelledby="hl-diag-titulo">
+    <form class="hl-diag__form" novalidate>
+      <div class="hl-diag__cab">
+        <svg class="hl-diag__simbolo" viewBox="0 0 410 410" aria-hidden="true"><path d="M44.5344 277.277L194.037 326.371C195.048 326.703 196.138 326.166 196.5 325.158L252.22 169.73M365.106 146.274L189.913 82.9547C188.885 82.5833 187.754 83.1253 187.391 84.1628L129.997 248.166"/></svg>
+        <span class="hl-diag__passo" aria-live="polite">Passo <b>1</b> de 4</span>
+        <button class="hl-diag__fecha" type="button" aria-label="Fechar o diagnóstico">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+        </button>
+      </div>
+      <div class="hl-diag__barra" aria-hidden="true"><i></i></div>
+
+      <h2 class="hl-diag__titulo" id="hl-diag-titulo">Faça seu diagnóstico</h2>
+
+      <div class="hl-diag__palco">
+        <!-- 1 -->
+        <fieldset class="hl-diag__etapa" data-etapa="1">
+          <legend>Para começar, quem é você?</legend>
+          <label class="hl-campo"><span>Seu nome</span><input name="nome" type="text" autocomplete="name" required autofocus /></label>
+          <label class="hl-campo"><span>Nome da empresa</span><input name="empresa" type="text" autocomplete="organization" required /></label>
+          <label class="hl-campo"><span>Seu WhatsApp <em>(opcional, para retornarmos se a conversa não chegar)</em></span><input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" /></label>
+          <p class="hl-diag__erro" hidden>Preencha seu nome e o da empresa.</p>
+        </fieldset>
+
+        <!-- 2 -->
+        <fieldset class="hl-diag__etapa" data-etapa="2" hidden>
+          <legend>Qual é o tipo de negócio?</legend>
+          <div class="hl-chips">
+            <label><input type="radio" name="negocio" value="Comércio / varejo" required /><span>Comércio / varejo</span></label>
+            <label><input type="radio" name="negocio" value="Indústria" /><span>Indústria</span></label>
+            <label><input type="radio" name="negocio" value="Logística / transporte" /><span>Logística / transporte</span></label>
+            <label><input type="radio" name="negocio" value="Serviços" /><span>Serviços</span></label>
+            <label><input type="radio" name="negocio" value="Saúde" /><span>Saúde</span></label>
+            <label><input type="radio" name="negocio" value="Outro" /><span>Outro</span></label>
+          </div>
+          <label class="hl-campo hl-diag__outro" hidden><span>Qual?</span><input name="negocio_outro" type="text" /></label>
+          <p class="hl-diag__sub">Quantas pessoas trabalham na empresa?</p>
+          <div class="hl-chips">
+            <label><input type="radio" name="tamanho" value="Só eu" required /><span>Só eu</span></label>
+            <label><input type="radio" name="tamanho" value="2 a 10 pessoas" /><span>2 a 10</span></label>
+            <label><input type="radio" name="tamanho" value="11 a 50 pessoas" /><span>11 a 50</span></label>
+            <label><input type="radio" name="tamanho" value="Mais de 50 pessoas" /><span>Mais de 50</span></label>
+          </div>
+          <p class="hl-diag__erro" hidden>Escolha o tipo de negócio e o tamanho.</p>
+        </fieldset>
+
+        <!-- 3 -->
+        <fieldset class="hl-diag__etapa" data-etapa="3" hidden>
+          <legend>O que mais toma tempo hoje?</legend>
+          <p class="hl-diag__sub">Pode marcar mais de um.</p>
+          <div class="hl-chips">
+            <label><input type="checkbox" name="dor" value="Planilhas e relatórios feitos à mão" /><span>Planilhas e relatórios à mão</span></label>
+            <label><input type="checkbox" name="dor" value="Juntar arquivos e dados de vários lugares" /><span>Juntar arquivos e dados</span></label>
+            <label><input type="checkbox" name="dor" value="Atendimento no WhatsApp" /><span>Atendimento no WhatsApp</span></label>
+            <label><input type="checkbox" name="dor" value="Controle de pedidos e estoque" /><span>Pedidos e estoque</span></label>
+            <label><input type="checkbox" name="dor" value="Acompanhar indicadores e metas" /><span>Acompanhar indicadores</span></label>
+            <label><input type="checkbox" name="dor" value="Outra coisa" /><span>Outra coisa</span></label>
+          </div>
+          <p class="hl-diag__erro" hidden>Marque pelo menos uma opção.</p>
+        </fieldset>
+
+        <!-- 4 -->
+        <fieldset class="hl-diag__etapa" data-etapa="4" hidden>
+          <legend>Conte em poucas palavras</legend>
+          <label class="hl-campo"><span>O que se repete toda semana? <em>(opcional)</em></span><textarea name="detalhe" rows="3" placeholder="Ex.: todo dia junto 3 planilhas das transportadoras para mandar ao cliente"></textarea></label>
+          <p class="hl-diag__sub">Quando quer resolver isso?</p>
+          <div class="hl-chips">
+            <label><input type="radio" name="prazo" value="O quanto antes" required /><span>O quanto antes</span></label>
+            <label><input type="radio" name="prazo" value="Nos próximos meses" /><span>Nos próximos meses</span></label>
+            <label><input type="radio" name="prazo" value="Só estou pesquisando" /><span>Só pesquisando</span></label>
+          </div>
+          <p class="hl-diag__erro" hidden>Escolha quando quer resolver.</p>
+        </fieldset>
+      </div>
+
+      <div class="hl-diag__pe">
+        <button class="hl-diag__volta" type="button" hidden>Voltar</button>
+        <button class="hl-btn hl-diag__segue" type="submit">Continuar</button>
+      </div>
+      <p class="hl-diag__aviso">Suas respostas ficam guardadas só para a Sewzeh organizar a fila de atendimento e também vão na mensagem do WhatsApp, que você revisa antes de enviar.</p>
+    </form>
+  </dialog>
+
+  <script type="module" src="/src/lab/hero-lab.js"></script>
+</body>
+</html>

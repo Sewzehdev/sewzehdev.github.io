@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adaptador de Currículo com IA · demo Sewzeh</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  /* Demo do Adaptador de Currículo (Sewzeh Company). Currículo e vaga fictícios, resultado pré-gerado pela IA: o
+     visitante vê o fluxo inteiro (nota de aderência antes/depois, prévia e PDF) sem gastar IA a cada visita. */
+  :root {
+    --bg: #14161c; --card: #1d2029; --text: #eceef2; --muted: #9aa1ad;
+    --accent: #ff6700; --accent-ink: #14161c; --accent-2: #ffa366;
+    --border: #2b2f3a; --ok-bg: #1c3324; --ok: #79d18a; --aviso-bg: #2a2118; --aviso: #ffb27a;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 1.4rem; margin: 4px 0 2px; }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; line-height: 1.45; }
+  .banner { padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; line-height: 1.45; margin-bottom: 16px; background: var(--aviso-bg); color: var(--aviso); border: 1px solid #4a3522; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .card h2 { font-size: 1rem; margin: 0 0 10px; color: var(--accent-2); display: flex; align-items: center; gap: 8px; }
+  .step-num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 0.78rem; font-weight: 700; flex: none; }
+  textarea { width: 100%; min-height: 150px; resize: vertical; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 16px; font-family: inherit; line-height: 1.45; background: var(--bg); color: var(--text); }
+  textarea[readonly] { color: #c9cdd5; }
+  .hint { color: var(--muted); font-size: 0.8rem; line-height: 1.4; margin: 8px 0 0; }
+  button.primary { width: 100%; min-height: 48px; background: var(--accent); color: var(--accent-ink); border: none; border-radius: 10px; padding: 13px 16px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 4px; }
+  button.primary:disabled { opacity: 0.55; cursor: not-allowed; }
+  button.secondary { width: 100%; min-height: 44px; background: transparent; color: var(--accent-2); border: 1px solid var(--accent-2); border-radius: 10px; padding: 11px 16px; font-size: 0.92rem; font-weight: 600; cursor: pointer; margin-top: 10px; }
+  button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  #status { margin-top: 10px; font-size: 0.88rem; color: var(--muted); min-height: 1.2em; }
+  .progresso { height: 4px; border-radius: 4px; background: var(--border); overflow: hidden; margin-top: 10px; display: none; }
+  .progresso i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.5s ease; }
+  #previewSection, #matchSection { display: none; }
+  .match-row { margin-bottom: 14px; }
+  .match-label { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+  .match-pct { font-size: 1rem; font-weight: 800; }
+  .match-pct.before { color: var(--muted); }
+  .match-pct.after { color: var(--ok); }
+  .match-bar-outer { background: var(--border); border-radius: 6px; height: 10px; overflow: hidden; }
+  .match-bar-inner { height: 100%; border-radius: 6px; width: 0; transition: width 0.8s ease; }
+  .match-bar-inner.before { background: var(--muted); }
+  .match-bar-inner.after { background: var(--ok); }
+  .match-note { color: var(--muted); font-size: 0.78rem; margin-top: 4px; line-height: 1.4; }
+  .match-delta { display: inline-block; margin-top: 4px; padding: 4px 10px; border-radius: 20px; background: var(--ok-bg); color: var(--ok); font-size: 0.82rem; font-weight: 700; }
+  .resume-preview { background: #1a1c22; color: #e6e8ec; border-radius: 8px; padding: 24px 22px; font-size: 0.85rem; line-height: 1.5; border: 1px solid var(--border); overflow-x: auto; }
+  .resume-preview h3 { margin: 0 0 2px; color: #fff; font-size: 1.25rem; }
+  .rp-title { font-weight: 700; margin: 0 0 4px; font-size: 0.95rem; color: var(--accent-2); }
+  .rp-contact { color: var(--muted); font-size: 0.78rem; margin-bottom: 14px; }
+  .resume-preview h4 { color: var(--accent-2); border-bottom: 1px solid #4a3522; padding-bottom: 4px; margin: 16px 0 8px; font-size: 0.82rem; letter-spacing: 0.03em; }
+  .resume-preview p { margin: 0 0 8px; }
+  .exp-block { margin-bottom: 10px; }
+  .exp-title { font-weight: 700; }
+  .exp-meta { color: var(--muted); font-style: italic; font-size: 0.78rem; }
+  .resume-preview ul { margin: 4px 0 0; padding-left: 18px; }
+  .resume-preview li { margin-bottom: 3px; }
+
+  /* ?wire: o rascunho da mesma tela, para o comparador "Do rascunho. Ao ar." do site. Nada muda de lugar: o texto
+     vira barra cinza (linha por linha), as caixas viram contorno e as cores somem. */
+  html.wire { --fio-w: #3a3f4a; --barra-w: #2c3039; }
+  html.wire body { background: #15171c; }
+  html.wire *, html.wire *::before, html.wire *::after { color: transparent !important; text-shadow: none !important; box-shadow: none !important; }
+  html.wire .w { background: var(--barra-w); border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  html.wire .card, html.wire .resume-preview, html.wire .banner { background: transparent !important; border: 1px dashed var(--fio-w) !important; }
+  html.wire textarea { border: 1px dashed var(--fio-w) !important; }
+  html.wire button { background: transparent !important; border: 1.5px solid var(--fio-w) !important; }
+  html.wire .step-num { background: transparent !important; border: 1.5px solid var(--fio-w); }
+  html.wire .match-bar-outer { background: transparent !important; border: 1px solid var(--fio-w); }
+  html.wire .match-bar-inner, html.wire .match-delta { background: var(--barra-w) !important; }
+  html.wire .resume-preview h4 { border-bottom-color: var(--fio-w) !important; }
+  html.wire textarea { overflow: hidden; }
+</style>
+<script>
+  // ?wire: marca o modo rascunho antes de pintar
+  if (/[?&]wire\b/.test(location.search)) document.documentElement.classList.add('wire');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <h1>Adaptador de Currículo com IA</h1>
+  <p class="subtitle">Anexe o currículo, cole a vaga e receba uma versão reorganizada para ela, com a nota de aderência antes e depois. A regra de ouro: a IA não inventa nada, só reorganiza e reescreve o que já está no currículo.</p>
+
+  <div class="banner"><strong>Demonstração.</strong> O currículo e a vaga abaixo são fictícios, e o resultado foi gerado antes pela IA para você ver o fluxo inteiro sem esperar. Na versão completa, você anexa o seu (.txt, .docx ou .pdf) e a IA adapta em cerca de 1 minuto.</div>
+
+  <div class="card">
+    <h2><span class="step-num">1</span> Currículo (exemplo)</h2>
+    <textarea id="resumeText" readonly aria-label="Currículo de exemplo">Camila Duarte
+São Paulo/SP | (11) 90000-0000 | camila.duarte@exemplo.com | linkedin.com/in/camila-exemplo
+
+Objetivo
+Atuar na área administrativa, contribuindo com organização e atendimento.
+
+Experiência
+Assistente Administrativa — Distribuidora Horizonte (2022–atual)
+- Responsável por planilhas de controle de pedidos e estoque.
+- Atendimento a clientes por telefone e WhatsApp.
+- Emissão de notas fiscais e conferência de recebimento de mercadorias.
+- Criei uma planilha com fórmulas que reduziu o tempo de fechamento do estoque.
+
+Auxiliar de Logística — Mercado Bom Preço (2020–2022)
+- Separação e conferência de pedidos.
+- Controle de entrada e saída no sistema interno.
+
+Formação
+Tecnólogo em Logística — Fatec (2021)
+
+Conhecimentos
+Excel (PROCV, tabela dinâmica), Google Planilhas, emissão de NF-e, atendimento ao cliente.</textarea>
+  </div>
+
+  <div class="card">
+    <h2><span class="step-num">2</span> Vaga (exemplo)</h2>
+    <textarea id="jobText" readonly aria-label="Vaga de exemplo">Analista de Operações Logísticas Jr. — empresa de e-commerce
+Requisitos: formação em Logística ou áreas afins; Excel intermediário/avançado (PROCV, tabela dinâmica); experiência com controle de estoque e recebimento; vivência com indicadores operacionais; boa comunicação com clientes e transportadoras.
+Diferenciais: experiência com automação de planilhas; conhecimento de SQL ou Power BI.</textarea>
+    <p class="hint">Na demo os campos ficam travados: o resultado pré-gerado é deste currículo com esta vaga.</p>
+  </div>
+
+  <button class="primary" id="adaptBtn" type="button">Adaptar currículo para essa vaga</button>
+  <div class="progresso" id="progresso"><i></i></div>
+  <div id="status" aria-live="polite"></div>
+
+  <div class="card" id="matchSection">
+    <h2>Aderência à vaga</h2>
+    <div class="match-row">
+      <div class="match-label"><span>Antes de ajustar</span><span class="match-pct before" id="pctBefore">0%</span></div>
+      <div class="match-bar-outer"><div class="match-bar-inner before" id="barBefore"></div></div>
+      <div class="match-note" id="noteBefore"></div>
+    </div>
+    <div class="match-row">
+      <div class="match-label"><span>Depois de ajustar</span><span class="match-pct after" id="pctAfter">0%</span></div>
+      <div class="match-bar-outer"><div class="match-bar-inner after" id="barAfter"></div></div>
+      <div class="match-note" id="noteAfter"></div>
+    </div>
+    <div id="deltaBadge"></div>
+  </div>
+
+  <div class="card" id="previewSection">
+    <h2>Prévia do currículo adaptado</h2>
+    <div class="resume-preview" id="preview"></div>
+    <button class="primary" id="downloadBtn" type="button">Baixar em PDF</button>
+    <button class="secondary" id="againBtn" type="button">Ver de novo</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  // resultado pré-gerado pela IA para o currículo e a vaga de exemplo (nada além do que está no currículo)
+  const RESULTADO = {
+    aderencia_antes: 54,
+    aderencia_antes_justificativa: 'Tem formação, Excel e estoque, mas o objetivo fala de "área administrativa" e esconde a experiência logística no meio do texto.',
+    aderencia_depois: 79,
+    aderencia_depois_justificativa: 'O objetivo agora aponta para operações logísticas e os resultados com estoque, recebimento e automação de planilha vêm primeiro.',
+    nome: 'Camila Duarte',
+    titulo: 'Operações Logísticas',
+    contato: 'São Paulo/SP | (11) 90000-0000 | camila.duarte@exemplo.com | linkedin.com/in/camila-exemplo',
+    objetivo: 'Tecnóloga em Logística com experiência em controle de estoque, recebimento de mercadorias e separação de pedidos. Uso Excel no dia a dia (PROCV e tabela dinâmica) e já automatizei uma planilha que reduziu o tempo de fechamento do estoque. Busco atuar em operações logísticas de e-commerce, unindo controle operacional e boa comunicação com clientes.',
+    experiencias: [
+      { cargo: 'Assistente Administrativa', empresa: 'Distribuidora Horizonte', periodo: '2022 – atual', bullets: [
+        'Criei uma planilha com fórmulas que reduziu o tempo de fechamento do estoque.',
+        'Controle de pedidos e estoque em planilhas.',
+        'Conferência de recebimento de mercadorias e emissão de notas fiscais.',
+        'Atendimento a clientes por telefone e WhatsApp.',
+      ] },
+      { cargo: 'Auxiliar de Logística', empresa: 'Mercado Bom Preço', periodo: '2020 – 2022', bullets: [
+        'Separação e conferência de pedidos.',
+        'Controle de entrada e saída de mercadorias no sistema interno.',
+      ] },
+    ],
+    educacao: ['Tecnólogo em Logística — Fatec (2021)'],
+    habilidades: ['Excel: PROCV e tabela dinâmica', 'Google Planilhas', 'Controle de estoque e recebimento', 'Emissão de NF-e', 'Atendimento ao cliente'],
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function renderMatch(d) {
+    $('pctBefore').textContent = d.aderencia_antes + '%';
+    $('pctAfter').textContent = d.aderencia_depois + '%';
+    $('noteBefore').textContent = d.aderencia_antes_justificativa;
+    $('noteAfter').textContent = d.aderencia_depois_justificativa;
+    $('deltaBadge').innerHTML = `<span class="match-delta">+${d.aderencia_depois - d.aderencia_antes} pontos após o ajuste</span>`;
+    $('matchSection').style.display = 'block';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      $('barBefore').style.width = d.aderencia_antes + '%';
+      $('barAfter').style.width = d.aderencia_depois + '%';
+    }));
+  }
+
+  function renderPreview(d) {
+    let h = `<h3>${esc(d.nome)}</h3><div class="rp-title">${esc(d.titulo)}</div><div class="rp-contact">${esc(d.contato)}</div>`;
+    h += `<h4>OBJETIVO</h4><p>${esc(d.objetivo)}</p><h4>EXPERIÊNCIA PROFISSIONAL</h4>`;
+    for (const e of d.experiencias) {
+      h += `<div class="exp-block"><div class="exp-title">${esc(e.cargo)} — ${esc(e.empresa)}</div><div class="exp-meta">${esc(e.periodo)}</div><ul>${e.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>`;
+    }
+    h += `<h4>EDUCAÇÃO</h4><p>${d.educacao.map(esc).join('<br>')}</p>`;
+    h += `<h4>HABILIDADES E CONHECIMENTOS</h4><ul>${d.habilidades.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    $('preview').innerHTML = h;
+    $('previewSection').style.display = 'block';
+  }
+
+  function pdf(d) {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+    const mx = 42, W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), max = W - mx * 2;
+    let y = 50;
+    const espaco = (n, lh) => { if (y + n * lh > H - 40) { doc.addPage(); y = 50; } };
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.setTextColor(32, 32, 32); doc.text(d.nome, mx, y); y += 20;
+    doc.setFontSize(11.5); doc.setTextColor(200, 82, 0); doc.text(d.titulo, mx, y); y += 15;
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(85, 85, 85);
+    const c = doc.splitTextToSize(d.contato, max); doc.text(c, mx, y); y += c.length * 11 + 8;
+    const titulo = (t) => { espaco(2, 16); doc.setDrawColor(200, 82, 0); doc.line(mx, y, W - mx, y); y += 14; doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(200, 82, 0); doc.text(t.toUpperCase(), mx, y); y += 13; };
+    const par = (t) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(34, 34, 34); const l = doc.splitTextToSize(t, max); espaco(l.length, 13); doc.text(l, mx, y); y += l.length * 13 + 5; };
+    const bullet = (t) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(34, 34, 34); const l = doc.splitTextToSize('• ' + t, max - 12); espaco(l.length, 13); doc.text(l, mx + 10, y); y += l.length * 13 + 3; };
+    titulo('Objetivo'); par(d.objetivo);
+    titulo('Experiencia Profissional');
+    for (const e of d.experiencias) {
+      espaco(2, 14); doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(34, 34, 34);
+      const l = doc.splitTextToSize([e.cargo, e.empresa, e.periodo].join('  |  '), max); doc.text(l, mx, y); y += l.length * 13 + 2;
+      e.bullets.forEach(bullet); y += 4;
+    }
+    titulo('Educacao'); d.educacao.forEach(par);
+    titulo('Habilidades e Conhecimentos'); d.habilidades.forEach(bullet);
+    return doc;
+  }
+
+  const etapas = ['Lendo o currículo…', 'Comparando com os requisitos da vaga…', 'Reorganizando sem inventar nada…', 'Calculando a aderência…'];
+  $('adaptBtn').addEventListener('click', async () => {
+    const btn = $('adaptBtn');
+    btn.disabled = true;
+    $('matchSection').style.display = 'none';
+    $('previewSection').style.display = 'none';
+    $('barBefore').style.width = $('barAfter').style.width = '0';
+    $('progresso').style.display = 'block';
+    for (let i = 0; i < etapas.length; i++) {
+      $('status').textContent = etapas[i];
+      $('progresso').firstElementChild.style.width = ((i + 1) / etapas.length) * 100 + '%';
+      await espera(700);
+    }
+    $('progresso').style.display = 'none';
+    $('progresso').firstElementChild.style.width = '0';
+    $('status').textContent = 'Pronto! Revise abaixo antes de baixar.';
+    renderMatch(RESULTADO);
+    renderPreview(RESULTADO);
+    $('matchSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    btn.disabled = false;
+  });
+
+  $('downloadBtn').addEventListener('click', () => {
+    if (!window.jspdf) { $('status').textContent = 'O gerador de PDF não carregou. Tente de novo em instantes.'; return; }
+    pdf(RESULTADO).save('Camila_Duarte_adaptado.pdf');
+  });
+  $('againBtn').addEventListener('click', () => { scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => $('adaptBtn').click(), 400); });
+
+  // modo rascunho (?wire): cada trecho de texto vira uma barra cinza do tamanho do próprio texto. Os textareas não
+  // aceitam marcação dentro, então ganham listras cinza por linha. Roda de novo quando o resultado aparece.
+  const wire = document.documentElement.classList.contains('wire');
+  function rascunho(raiz) {
+    const andar = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.nodeValue.trim() && !n.parentElement.closest('textarea, script, style, .w') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+    });
+    const nos = [];
+    while (andar.nextNode()) nos.push(andar.currentNode);
+    for (const n of nos) { const s = document.createElement('span'); s.className = 'w'; n.replaceWith(s); s.append(n); }
+    raiz.querySelectorAll('textarea').forEach((t) => {
+      t.style.background = 'repeating-linear-gradient(180deg, transparent 0 8px, #2c3039 8px 16px, transparent 16px 23.2px)';
+      t.style.backgroundClip = 'content-box';
+    });
+  }
+  if (wire) {
+    rascunho(document.body);
+    new MutationObserver(() => rascunho(document.body)).observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>
+</body>
+</html>

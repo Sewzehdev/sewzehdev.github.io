@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unificador de Rastreio · demo Sewzeh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+/* Demo do Unificador de Rastreio (Sewzeh Company). Coluna única: soltar arquivos (ou usar os de exemplo), conferir o
+   resumo, baixar o arquivo único. Tudo roda no navegador; nada é enviado. */
+:root{
+  --bg:#161514; --card:#201f1d; --ink:#f1efec; --sub:#a39e98; --line:#34312e;
+  --acc:#ff6700; --acc-ink:#161514; --ok:#3cc47f; --warn:#f0a23a; --bad:#ff7066;
+  --font:'Sora',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--font);padding:24px 16px 48px}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:22px;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.lead{color:var(--sub);margin:4px 0 0;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:28px 16px;text-align:center;cursor:pointer;background:var(--card);transition:border-color .15s,background .15s}
+.drop:hover,.drop.over,.drop:focus-visible{border-color:var(--acc);outline:none}
+.drop strong{display:block;font-size:15px}
+.drop span{color:var(--sub);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:600 13px var(--font);border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.exemplo{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.exemplo p{margin:0;color:var(--sub);font-size:13px;max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:600 22px var(--mono);font-variant-numeric:tabular-nums}
+.stat small{color:var(--sub);font-size:12px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--sub);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td:first-child{white-space:normal;overflow-wrap:anywhere;min-width:14ch}
+td.n{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+th.n{text-align:right}
+.tag{font:600 11px var(--mono);padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--sub)}
+.tag.ok{color:var(--ok);border-color:var(--ok)} .tag.warn{color:var(--warn);border-color:var(--warn)} .tag.bad{color:var(--bad);border-color:var(--bad)}
+.msg{font-size:13px;color:var(--sub)}
+.msg.bad{color:var(--bad)} .msg.ok{color:var(--ok)}
+ol{margin:6px 0 0;padding-left:20px;color:var(--sub)} ol li{margin:3px 0}
+code{font-family:var(--mono);font-size:12.5px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Unificador de Rastreio</h1>
+    <p class="lead">Solte os exports de rastreio (<code>.zip</code> ou <code>.csv</code>) baixados do sistema da transportadora. A página junta tudo em um arquivo só e, para cada código de rastreio, mantém o status do export mais recente.</p>
+  </header>
+
+  <section class="card exemplo">
+    <p>Sem arquivos à mão? Use 3 exports de exemplo, com códigos fictícios, e veja o que acontece com os repetidos.</p>
+    <button class="primary" id="bExemplo" type="button">Usar arquivos de exemplo</button>
+  </section>
+
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Selecionar arquivos">
+    <strong>Arraste os arquivos aqui ou clique para escolher</strong>
+    <span>Aceita vários .zip e .csv de uma vez. Nada sai do seu navegador.</span>
+    <input type="file" id="file" accept=".zip,.csv" multiple hidden>
+  </div>
+
+  <section class="card" id="resumo" hidden>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="card" id="lista" hidden>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Arquivo</th><th>Carimbo</th><th class="n">Linhas</th><th class="n">Novos</th><th class="n">Atualizaram</th><th></th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="saida" hidden>
+    <div class="row">
+      <button class="primary" id="bCsv" type="button">Baixar CSV único</button>
+      <button id="bZip" type="button">Baixar ZIP</button>
+      <button id="bLimpar" type="button">Limpar</button>
+    </div>
+    <p class="msg" id="msg"></p>
+    <ol>
+      <li>Baixe o arquivo único (CSV ou ZIP).</li>
+      <li>Suba no lugar de sempre: a pasta compartilhada, a planilha ou o sistema que lê os pedidos.</li>
+      <li>Os exports antigos podem ir para o lixo: tudo o que importa está no arquivo único.</li>
+    </ol>
+  </section>
+</main>
+<script>
+// CSV (RFC 4180) -> array de linhas; aguenta aspas, vírgulas e quebras de linha dentro do campo
+function parseCSV(txt) {
+  if (txt.charCodeAt(0) === 0xFEFF) txt = txt.slice(1);
+  const rows = []; let row = [], f = '', q = false, i = 0; const n = txt.length;
+  while (i < n) {
+    const c = txt[i];
+    if (q) {
+      if (c === '"') { if (txt[i + 1] === '"') { f += '"'; i += 2; continue; } q = false; i++; continue; }
+      f += c; i++; continue;
+    }
+    if (c === '"') { q = true; i++; }
+    else if (c === ',') { row.push(f); f = ''; i++; }
+    else if (c === '\n' || c === '\r') {
+      row.push(f); f = ''; if (row.length > 1 || row[0] !== '') rows.push(row); row = [];
+      if (c === '\r' && txt[i + 1] === '\n') i++; i++;
+    } else { f += c; i++; }
+  }
+  if (f !== '' || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+function toCSV(rows) {
+  const esc = v => /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  return '﻿' + rows.map(r => r.map(esc).join(',')).join('\r\n') + '\r\n';
+}
+const RE_TS = /export_return_order_(\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2})/;
+function carimbo(nome, lastModified) {
+  const m = RE_TS.exec(nome); if (m) return m[1];
+  const d = new Date(lastModified || Date.now()), p = x => String(x).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}`;
+}
+// entradas: [{nome, ts, texto}] ; o mais novo vence por código de rastreio
+function juntar(entradas) {
+  const ord = entradas.slice().sort((a, b) => a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : a.nome < b.nome ? -1 : 1);
+  let header = null; const mapa = new Map(); const porArq = [];
+  let total = 0;
+  for (const e of ord) {
+    const rows = parseCSV(e.texto);
+    if (!rows.length) { porArq.push({ nome: e.nome, ts: e.ts, linhas: 0, novas: 0, atualizadas: 0 }); continue; }
+    const h = rows[0].map(s => s.trim());
+    const k = h.indexOf('SLS Tracking Number') >= 0 ? h.indexOf('SLS Tracking Number') : h.indexOf('Order ID');
+    if (k < 0) { porArq.push({ nome: e.nome, ts: e.ts, linhas: 0, novas: 0, atualizadas: 0, erro: 'sem coluna de rastreio' }); continue; }
+    if (!header) header = rows[0];
+    // alinha colunas se o cabeçalho deste arquivo for diferente do primeiro
+    const idx = header.map(c => h.indexOf(c.trim()));
+    let novas = 0, atu = 0, linhas = 0;
+    for (let r = 1; r < rows.length; r++) {
+      const row = rows[r]; const tn = (row[k] || '').trim(); if (!tn) continue;
+      linhas++; total++;
+      const out = idx.map(j => (j >= 0 ? (row[j] ?? '') : ''));
+      if (mapa.has(tn)) atu++; else novas++;
+      mapa.set(tn, out);
+    }
+    porArq.push({ nome: e.nome, ts: e.ts, linhas, novas, atualizadas: atu });
+  }
+  const linhas = header ? [header, ...mapa.values()] : [];
+  return { linhas, unicas: mapa.size, lidas: total, porArq, ts: ord.length ? ord[ord.length - 1].ts : null };
+}
+
+// exports de exemplo: três dias seguidos; parte dos códigos volta no dia seguinte com status novo
+function exemplos() {
+  let s = 7;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const status = ['Coletado', 'Em trânsito', 'No centro de distribuição', 'Saiu para entrega', 'Devolvido ao remetente'];
+  const hubs = ['SP-Cajamar', 'SP-Guarulhos', 'MG-Contagem', 'PR-Curitiba', 'RJ-Duque de Caxias'];
+  const cod = (i) => 'BR26' + String(4310000000 + i * 7919).slice(0, 10);
+  const dias = [
+    { ts: '2026-11-12_08-00-00', ini: 0, n: 40 },
+    { ts: '2026-11-13_08-00-00', ini: 25, n: 38 },
+    { ts: '2026-11-14_08-00-00', ini: 50, n: 34 },
+  ];
+  return dias.map((d, k) => {
+    const rows = [['Order ID', 'SLS Tracking Number', 'Return Status', 'Hub', 'Last Update']];
+    for (let i = d.ini; i < d.ini + d.n; i++) {
+      const st = status[Math.min(status.length - 1, k + Math.floor(rnd() * 2))];
+      rows.push([`PED-${100200 + i}`, cod(i), st, hubs[Math.floor(rnd() * hubs.length)], d.ts.replace('_', ' ').replace(/-(\d\d)-(\d\d)$/, ':$1:$2')]);
+    }
+    return { nome: `export_return_order_${d.ts}.csv`, ts: d.ts, texto: toCSV(rows) };
+  });
+}
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('pt-BR');
+let arquivos = [];   // {nome, ts, texto}
+let resultado = null;
+
+async function lerArquivo(f) {
+  const nome = f.name;
+  if (/\.zip$/i.test(nome)) {
+    if (!window.JSZip) throw new Error('o leitor de .zip não carregou; tente o .csv');
+    const z = await JSZip.loadAsync(await f.arrayBuffer());
+    const saida = [];
+    for (const nm of Object.keys(z.files).sort()) {
+      if (z.files[nm].dir || !/\.csv$/i.test(nm)) continue;
+      const base = nm.split('/').pop();
+      saida.push({ nome: base, ts: carimbo(base.match(RE_TS) ? base : nome, f.lastModified), texto: await z.files[nm].async('string') });
+    }
+    return saida;
+  }
+  return [{ nome, ts: carimbo(nome, f.lastModified), texto: await f.text() }];
+}
+
+function junta(lista) {
+  for (const e of lista) if (!arquivos.some(a => a.nome === e.nome && a.texto.length === e.texto.length)) arquivos.push(e);
+  calcular();
+}
+
+async function adicionar(lista) {
+  mostrar('');
+  const novos = [];
+  for (const f of lista) {
+    try { novos.push(...await lerArquivo(f)); }
+    catch (err) { mostrar('Não consegui abrir ' + f.name + ': ' + err.message, 'bad'); }
+  }
+  junta(novos);
+}
+
+function calcular() {
+  resultado = arquivos.length ? juntar(arquivos) : null;
+  const tem = !!resultado;
+  ['resumo', 'lista', 'saida'].forEach(id => $(id).hidden = !tem);
+  if (!tem) return;
+  const dup = resultado.lidas - resultado.unicas;
+  $('stats').innerHTML =
+    `<div class="stat"><b>${fmt(resultado.unicas)}</b><small>códigos únicos no arquivo final</small></div>` +
+    `<div class="stat"><b>${fmt(resultado.lidas)}</b><small>linhas lidas</small></div>` +
+    `<div class="stat"><b>${fmt(dup)}</b><small>repetidos (vale o mais novo)</small></div>` +
+    `<div class="stat"><b>${resultado.porArq.filter(a => a.linhas).length}</b><small>arquivos com dados</small></div>`;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  $('tb').innerHTML = resultado.porArq.map((a) => {
+    const vazio = !a.linhas;
+    const tag = a.erro ? `<span class="tag bad">${a.erro}</span>` : vazio ? '<span class="tag">só cabeçalho</span>' : a.atualizadas ? '<span class="tag warn">reexport</span>' : '<span class="tag ok">lote novo</span>';
+    return `<tr><td>${esc(a.nome)}</td><td class="n">${esc(a.ts)}</td><td class="n">${fmt(a.linhas)}</td><td class="n">${fmt(a.novas)}</td><td class="n">${fmt(a.atualizadas)}</td><td>${tag}</td></tr>`;
+  }).join('');
+}
+
+function nomeBase() { return `export_return_order_${resultado.ts}_unificado`; }
+function mostrar(t, cls) { $('msg').textContent = t; $('msg').className = 'msg ' + (cls || ''); }
+
+function salvar(filename, blob) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  mostrar('Arquivo baixado: ' + filename, 'ok');
+}
+
+$('bExemplo').onclick = () => { mostrar(''); junta(exemplos()); $('resumo').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+$('bCsv').onclick = () => { if (resultado) salvar(nomeBase() + '.csv', new Blob([toCSV(resultado.linhas)], { type: 'text/csv' })); };
+$('bZip').onclick = async () => {
+  if (!resultado) return;
+  if (!window.JSZip) { mostrar('O gerador de .zip não carregou; baixe o CSV.', 'bad'); return; }
+  const z = new JSZip(); z.file(nomeBase() + '.csv', toCSV(resultado.linhas));
+  salvar(nomeBase() + '.zip', await z.generateAsync({ type: 'blob', compression: 'DEFLATE' }));
+};
+$('bLimpar').onclick = () => { arquivos = []; $('file').value = ''; mostrar(''); calcular(); };
+
+const drop = $('drop');
+drop.onclick = () => $('file').click();
+drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } };
+$('file').onchange = e => adicionar([...e.target.files]);
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => adicionar([...e.dataTransfer.files]));
+</script>
+</body>
+</html>
