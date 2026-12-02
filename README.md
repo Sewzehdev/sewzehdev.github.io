@@ -2,7 +2,7 @@
 
 Sewzeh é a marca da Aline Rocha. Entusiasta de dados e automação, sempre querendo aprender. Este é o meu portfólio: contribuições em projetos open source, os meus projetos abertos a colaboração e as ferramentas que uso.
 
-**No ar:** https://sewzehcompanysp-afk.github.io
+**No ar:** https://sewzehdev.github.io
 
 ## Como o portfólio se atualiza
 Os itens em destaque ficam em [`public/portfolio.json`](public/portfolio.json) (até 4 pull requests e 4 projetos). O site busca na API do GitHub o título, a situação de cada pull request (em revisão, aceito), a descrição e as estrelas dos projetos. Cada push na `main` publica de novo pelo GitHub Actions.
@@ -10,7 +10,7 @@ Os itens em destaque ficam em [`public/portfolio.json`](public/portfolio.json) (
 ```json
 {
   "pullRequests": ["dono/repositorio#123"],
-  "projetos": ["sewzehcompanysp-afk/meu-projeto"]
+  "projetos": ["Sewzehdev/meu-projeto"]
 }
 ```
 
@@ -25,4 +25,4 @@ npm run build    # gera dist/
 ```
 
 ---
-Aline Rocha · [sewzeh.companysp@gmail.com](mailto:sewzeh.companysp@gmail.com) · [GitHub](https://github.com/sewzehcompanysp-afk)
+Aline Rocha · [sewzeh.companysp@gmail.com](mailto:sewzeh.companysp@gmail.com) · [GitHub](https://github.com/Sewzehdev)
