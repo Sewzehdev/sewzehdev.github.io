@@ -25,4 +25,4 @@ npm run build    # gera dist/
 ```
 
 ---
-Aline Rocha · [sewzeh.companysp@gmail.com](mailto:sewzeh.companysp@gmail.com) · [GitHub](https://github.com/Sewzehdev) · [LinkedIn](https://www.linkedin.com/in/aline-cristina-campos-rocha-87688a146)
+Aline Rocha · [sewzeh.companysp@gmail.com](mailto:sewzeh.companysp@gmail.com) · [GitHub](https://github.com/Sewzehdev) · [LinkedIn](https://www.linkedin.com/in/aline-rocha-90499918b)
